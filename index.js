@@ -49,7 +49,9 @@ const fetchPhotos = async () => {
     showPhotos(data.results);
   } else {
     showPhotos(data);
+    loadMoreButton.hidden = nextPage >= data.total_pages;
   }
+  currentPage = nextPage
   loadMoreButton.textContent = "Load more ↓";
 };
 
